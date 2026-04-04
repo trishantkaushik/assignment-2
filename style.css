@@ -1,43 +1,176 @@
+/* ===============================
+   GLOBAL PAGE STYLING
+   =============================== */
 
-body{
-    font-family: Arial, sans-serif;
-    background:#f4f4f4;
-    padding:40px;
+/* Reset default browser spacing */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
+/* Body styling */
+body{
+font-family: Arial, sans-serif;
+
+/* Gradient background for colorful look */
+background:linear-gradient(120deg,#89f7fe,#66a6ff);
+
+padding:40px;
+min-height:100vh;
+}
+
+
+/* ===============================
+   MAIN TITLE
+   =============================== */
+
 h1{
-    text-align:center;
+text-align:center;
+margin-bottom:30px;
+color:#222;
+}
+
+
+/* ===============================
+   QUESTION ANSWER CONTAINER
+   =============================== */
+
+.qa-item{
+
+/* Card style box */
+background:white;
+
+margin:15px auto;
+
+padding:18px;
+
+border-radius:8px;
+
+/* Soft shadow for depth */
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+
+max-width:700px;
+
+/* Smooth animation when opening */
+transition:0.3s;
+}
+
+
+/* ===============================
+   QUESTION STYLE
+   =============================== */
+
+.question{
+
+font-weight:bold;
+
+cursor:pointer;
+
+position:relative;
+
+font-size:18px;
+
+color:#333;
+
+padding-right:20px;
+
+}
+
+
+/* PLUS SYMBOL */
+.question::after{
+
+content:"+";
+
+position:absolute;
+
+right:0;
+
+font-size:22px;
+
+color:#4b6cb7;
+
+}
+
+
+/* When item is active change + to - */
+.qa-item.active .question::after{
+
+content:"-";
+
+}
+
+
+/* ===============================
+   ANSWER TEXT
+   =============================== */
+
+.answer{
+
+display:none;
+
+margin-top:12px;
+
+color:#555;
+
+line-height:1.6;
+
+}
+
+
+/* Show answer when active */
+.qa-item.active .answer{
+
+display:block;
+
+}
+
+
+/* ===============================
+   HOVER EFFECT
+   =============================== */
+
+.qa-item:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+
+}
+
+
+/* ===============================
+   RESPONSIVE DESIGN
+   =============================== */
+
+/* Tablet */
+@media(max-width:768px){
+
+body{
+padding:25px;
 }
 
 .qa-item{
-    background:white;
-    margin:10px 0;
-    padding:15px;
-    border-radius:6px;
-    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+max-width:100%;
+}
+
+}
+
+
+/* Mobile */
+@media(max-width:480px){
+
+h1{
+font-size:24px;
 }
 
 .question{
-    font-weight:bold;
-    cursor:pointer;
-    position:relative;
+font-size:16px;
 }
 
-.question::after{
-    content:"+";
-    position:absolute;
-    right:0;
+body{
+padding:15px;
 }
 
-.qa-item.active .question::after{
-    content:"-";
-}
-
-.answer{
-    display:none;
-    margin-top:10px;
-}
-
-.qa-item.active .answer{
-    display:block;
 }
