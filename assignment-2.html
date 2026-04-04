@@ -1,80 +1,151 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>My portfolio</title>
-<link href="style.css" rel="stylesheet">
+
+<!-- Character encoding -->
+<meta charset="UTF-8">
+
+<!-- Makes website responsive on mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Portfolio</title>
+
+<!-- Linking external CSS file -->
+<link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
+<!-- ===== HEADER SECTION ===== -->
 <header>
+
+<!-- Main heading -->
 <h1>TRISHANT KAUSHIK</h1>
+
+<!-- Short intro -->
 <p>A BCA student passionate about learning web development.</p>
+
 </header>
 
+
+<!-- ===== NAVIGATION BAR ===== -->
 <nav>
+
+<!-- Navigation links -->
 <a href="#home">HOME</a>
 <a href="#about">About</a>
 <a href="#projects">Projects</a>
 <a href="#contact">Contact</a>
+
 </nav>
 
+
+<!-- ===== HOME SECTION ===== -->
 <section id="home">
-<p>I love exploring things, being a coder student I am understanding the deepness of coding.</p>
+
+<p>
+I love exploring things, being a coder student I am understanding
+the deepness of coding.
+</p>
 
 <h3>My Hobby:</h3>
 
+<!-- Hobby list -->
 <ol id="hobbyList">
+
 <li>Listening music</li>
 <li>Roaming around</li>
+
 </ol>
 
-<input type="text" id="hobbyInput" placeholder="Add hobby benefit">
+<!-- Input to add new hobby -->
+<input type="text" id="hobbyInput" placeholder="Add hobby">
+
+<!-- Button to add hobby -->
 <button onclick="addHobby()">Add</button>
 
 </section>
 
+
+<!-- ===== ABOUT SECTION ===== -->
 <section id="about">
-<p>I am a BCA student in a learning environment and enthusiastically waiting for new things to happen.</p>
+
+<h2>About Me</h2>
+
+<p>
+I am a BCA student in a learning environment and enthusiastically
+waiting for new things to happen.
+</p>
+
 </section>
 
+
+<!-- ===== PROJECT SECTION ===== -->
 <section id="projects">
+
 <h2>Projects</h2>
+
 <p>Calculator using Java</p>
 <p>College Poster Design</p>
 <p>Personal Blogging</p>
+
 </section>
 
+
+<!-- ===== CONTACT SECTION ===== -->
 <section id="contact">
+
 <h2>Contact Me</h2>
 
+<!-- Form with JavaScript validation -->
 <form onsubmit="return submitForm()">
-<input placeholder="Name"><br>
-<input placeholder="Email"><br>
-<textarea placeholder="Message"></textarea><br>
+
+<input placeholder="Name" required><br>
+
+<input placeholder="Email" required><br>
+
+<textarea placeholder="Message" required></textarea><br>
+
 <button type="submit">Submit</button>
+
 </form>
 
 </section>
 
+
+<!-- ===== FOOTER ===== -->
 <footer>
+
 <p>Connect with me on</p>
 
 <a href="https://linkedin.com">LinkedIn</a>
+
 <p>and</p>
+
 <a href="https://github.com/vinitaprasad-bit/assignment-html-css">GitHub</a>
 
+<!-- Date and time will appear here -->
 <p id="dateTime"></p>
 
 </footer>
 
+
 <script>
 
-// Function to add delete button to every list item
+
+
+// ===============================
+// Function to add delete button
+// ===============================
 function addDeleteButton(li){
 
+// Create delete button
 let deleteBtn = document.createElement("button");
+
 deleteBtn.textContent = " Delete";
 
+// When clicked, remove that hobby
 deleteBtn.onclick = function(){
 li.remove();
 };
@@ -84,48 +155,73 @@ li.appendChild(deleteBtn);
 }
 
 
-// Add Hobby Item
+
+// ===============================
+// Function to add new hobby
+// ===============================
 function addHobby(){
 
 let input = document.getElementById("hobbyInput");
+
 let text = input.value;
 
+// Prevent empty input
 if(text === "") return;
 
+// Create new list item
 let li = document.createElement("li");
+
 li.textContent = text;
 
+// Add delete button to that item
 addDeleteButton(li);
 
+// Add new item to list
 document.getElementById("hobbyList").appendChild(li);
 
+// Clear input box
 input.value = "";
 
 }
 
 
-// Add delete buttons to existing list items
+
+// ===============================
+// When page loads
+// ===============================
 window.onload = function(){
 
+// Get all hobby items
 let items = document.querySelectorAll("#hobbyList li");
 
+// Add delete button to each existing item
 items.forEach(function(li){
 addDeleteButton(li);
 });
 
+// Show date and time
 showDateTime();
 
 }
 
 
-// Contact Form Alert
+
+// ===============================
+// Contact form alert
+// ===============================
 function submitForm(){
+
 alert("Form submitted successfully!");
+
 return true;
+
 }
 
 
-// Dynamic Date and Time
+
+// ===============================
+// Show dynamic date and time
+// ===============================
 function showDateTime(){
 
 let now = new Date();
@@ -135,7 +231,9 @@ now.toLocaleString();
 
 }
 
+// Update every second
 setInterval(showDateTime,1000);
+
 
 </script>
 
